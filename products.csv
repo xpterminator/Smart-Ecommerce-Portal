@@ -1,0 +1,15 @@
+id,name,category,price,rating,stock,brand,image_url,market_average_price,performance_score,battery_score,features_score
+1,iPhone 15 Pro,Phone,134900,4.7,45,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=iPhone+15+Pro,129900,95,80,92
+2,Samsung Galaxy S24 Ultra,Phone,129999,4.6,30,Samsung,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Galaxy+S24+Ultra,134999,93,85,94
+3,OnePlus 12,Phone,64999,4.5,60,OnePlus,https://placehold.co/300x300/f5f5f7/1d1d1f?text=OnePlus+12,69999,88,90,85
+4,MacBook Air M3,Laptop,114900,4.8,25,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=MacBook+Air+M3,119900,97,95,93
+5,Dell XPS 15,Laptop,189990,4.5,15,Dell,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Dell+XPS+15,179990,92,75,88
+6,Lenovo ThinkPad X1,Laptop,159990,4.4,20,Lenovo,https://placehold.co/300x300/f5f5f7/1d1d1f?text=ThinkPad+X1,154990,89,88,86
+7,Sony WH-1000XM5,Headphones,26990,4.8,80,Sony,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Sony+WH-1000XM5,29990,90,95,96
+8,Apple AirPods Pro 2,Headphones,24900,4.7,100,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=AirPods+Pro+2,26900,88,92,94
+9,Bose QuietComfort 45,Headphones,22900,4.5,55,Bose,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Bose+QC45,24900,85,93,88
+10,Apple Watch Series 9,Smartwatch,41900,4.7,70,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Apple+Watch+9,43900,92,80,95
+11,Samsung Galaxy Watch 6,Smartwatch,29999,4.4,50,Samsung,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Galaxy+Watch+6,32999,85,82,87
+12,Google Pixel Watch 2,Smartwatch,39999,4.3,35,Google,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Pixel+Watch+2,41999,83,85,84
+13,Realme GT 5 Pro,Phone,41999,4.4,90,Realme,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Realme+GT+5+Pro,44999,87,92,83
+14,HP Spectre x360,Laptop,169990,4.6,18,HP,https://placehold.co/300x300/f5f5f7/1d1d1f?text=HP+Spectre+x360,164990,90,78,91
