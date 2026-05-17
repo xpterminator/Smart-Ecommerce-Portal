@@ -1,15 +1,31 @@
-id,name,category,price,rating,stock,brand,image_url,market_average_price,performance_score,battery_score,features_score
-1,iPhone 15 Pro,Phone,134900,4.7,45,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=iPhone+15+Pro,129900,95,80,92
-2,Samsung Galaxy S24 Ultra,Phone,129999,4.6,30,Samsung,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Galaxy+S24+Ultra,134999,93,85,94
-3,OnePlus 12,Phone,64999,4.5,60,OnePlus,https://placehold.co/300x300/f5f5f7/1d1d1f?text=OnePlus+12,69999,88,90,85
-4,MacBook Air M3,Laptop,114900,4.8,25,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=MacBook+Air+M3,119900,97,95,93
-5,Dell XPS 15,Laptop,189990,4.5,15,Dell,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Dell+XPS+15,179990,92,75,88
-6,Lenovo ThinkPad X1,Laptop,159990,4.4,20,Lenovo,https://placehold.co/300x300/f5f5f7/1d1d1f?text=ThinkPad+X1,154990,89,88,86
-7,Sony WH-1000XM5,Headphones,26990,4.8,80,Sony,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Sony+WH-1000XM5,29990,90,95,96
-8,Apple AirPods Pro 2,Headphones,24900,4.7,100,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=AirPods+Pro+2,26900,88,92,94
-9,Bose QuietComfort 45,Headphones,22900,4.5,55,Bose,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Bose+QC45,24900,85,93,88
-10,Apple Watch Series 9,Smartwatch,41900,4.7,70,Apple,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Apple+Watch+9,43900,92,80,95
-11,Samsung Galaxy Watch 6,Smartwatch,29999,4.4,50,Samsung,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Galaxy+Watch+6,32999,85,82,87
-12,Google Pixel Watch 2,Smartwatch,39999,4.3,35,Google,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Pixel+Watch+2,41999,83,85,84
-13,Realme GT 5 Pro,Phone,41999,4.4,90,Realme,https://placehold.co/300x300/f5f5f7/1d1d1f?text=Realme+GT+5+Pro,44999,87,92,83
-14,HP Spectre x360,Laptop,169990,4.6,18,HP,https://placehold.co/300x300/f5f5f7/1d1d1f?text=HP+Spectre+x360,164990,90,78,91
+id,name,category,price,rating,stock,brand,image_location,market_average_price,performance_score,battery_score,features_score
+1,iPhone 17 Pro Max,Phone,149900,4.8,30,Apple,/static/images/iphone17promax.png,154900,99,85,98
+2,iPhone 17 Pro,Phone,134900,4.7,40,Apple,/static/images/iphone17pro.png,138900,98,83,96
+3,iPhone 17,Phone,82900,4.6,60,Apple,/static/images/iphone17.png,84900,92,88,90
+4,iPhone Air,Phone,99900,4.5,45,Apple,/static/images/iphoneair.png,104900,90,92,89
+5,iPhone 16 Pro Max,Phone,134900,4.7,50,Apple,/static/images/16promax.png,139900,95,82,94
+6,iPhone 16 Pro,Phone,119900,4.6,65,Apple,/static/images/16pro.png,124900,93,80,92
+7,iPhone 16,Phone,79900,4.5,80,Apple,/static/images/16.png,82900,88,86,87
+8,Samsung Galaxy S25 Ultra,Phone,111499,4.6,40,Samsung,/static/images/galaxys25ultra.png,119999,96,88,97
+9,OnePlus 13,Phone,69999,4.5,55,OnePlus,/static/images/oneplus.png,72999,91,92,88
+10,Xiaomi 15,Phone,64999,4.4,70,Xiaomi,/static/images/xiaomi.png,67999,89,90,86
+11,Samsung Galaxy A56 5G,Phone,38999,4.3,90,Samsung,/static/images/a56.png,40999,78,85,80
+12,Samsung Galaxy M56 5G,Phone,26999,4.2,100,Samsung,/static/images/m56.png,28999,72,88,75
+13,MacBook Pro 14 M5,Laptop,169900,4.9,20,Apple,/static/images/prom5.png,174900,99,90,98
+14,MacBook Air 13 M4,Laptop,96990,4.7,35,Apple,/static/images/m4.png,99990,92,88,92
+15,MacBook Air 13 M3,Laptop,86990,4.6,30,Apple,/static/images/m3.png,92990,88,87,89
+16,Lenovo ThinkPad X1 Carbon Gen 13,Laptop,189990,4.6,15,Lenovo,/static/images/carbong13.png,194990,91,82,90
+17,Lenovo ThinkPad X1 Carbon Gen 12,Laptop,208990,4.5,12,Lenovo,/static/images/carbong12.png,214990,89,80,88
+18,Lenovo ThinkPad X1 Carbon Gen 11,Laptop,179990,4.4,18,Lenovo,/static/images/carbong11.png,184990,85,78,85
+19,Acer Nitro V 16 RTX 4060,Laptop,109999,4.4,25,Acer,/static/images/acerv16.png,114999,88,55,86
+20,Apple Watch Series 10,Smartwatch,46900,4.7,50,Apple,/static/images/apple10.png,49900,90,72,94
+21,Apple Watch Ultra 2,Smartwatch,89900,4.8,20,Apple,/static/images/ultra2.png,93900,96,85,97
+22,Apple Watch Series 9,Smartwatch,41900,4.5,60,Apple,/static/images/apple9.png,44900,86,70,90
+23,OnePlus Buds Pro 3,Earbuds,11999,4.4,80,OnePlus,/static/images/oneplus3.png,12999,82,85,84
+24,Realme Buds Air 6 Pro,Earbuds,3999,4.2,120,Realme,/static/images/realme6pro.png,4499,72,80,74
+25,boAt Airdopes 141 Elite ANC,Earbuds,1299,4.0,200,boAt,/static/images/boat141.png,1599,65,78,68
+26,boAt Airdopes Prime 701 ANC,Earbuds,1599,4.1,150,boAt,/static/images/boat701.png,1899,68,80,70
+27,Boult Audio Z60,Earbuds,999,4.0,180,Boult,/static/images/boultz60.png,1299,62,75,65
+28,Boult Audio Astra Neo,Earbuds,1099,4.1,160,Boult,/static/images/boultastra.png,1399,64,77,66
+29,MacBook Air 15 M3,Laptop,114900,4.7,28,Apple,/static/images/m315.png,119900,88,86,90
+30,MacBook Air 15 M4,Laptop,107900,4.8,22,Apple,/static/images/m415.png,112900,93,88,93

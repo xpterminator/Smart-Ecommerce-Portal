@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="card-image-wrap">
           <div class="card-badges">${badgesHTML}</div>
           <img 
-            src="${product.image_url}" 
+            src="${product.image_location || product.image_url}" 
             alt="${product.name}"
             onerror="this.src='https://via.placeholder.com/150x150?text=${encodeURIComponent(product.name)}'"
             loading="lazy"
@@ -378,90 +378,137 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ============================================================
-  // PRODUCT CLICK: Show analysis for clicked product
+  // MODAL: References and open/close helpers
+  // ============================================================
+  const modalBackdrop  = document.getElementById('modal-backdrop');
+  const analysisModal  = document.getElementById('analysis-modal');
+  const modalClose     = document.getElementById('modal-close');
+  const modalLoading   = document.getElementById('modal-loading');
+  const modalContent   = document.getElementById('modal-content');
+
+  // Open modal — shows spinner first
+  function openModal() {
+    // Show backdrop and modal box
+    modalBackdrop.classList.remove('hidden');
+    analysisModal.classList.remove('hidden');
+    // Prevent page scrolling while modal is open
+    document.body.style.overflow = 'hidden';
+    // Trigger CSS entry animation on next frame
+    requestAnimationFrame(() => {
+      analysisModal.classList.add('visible');
+    });
+    // Start in loading state
+    modalLoading.classList.remove('hidden');
+    modalContent.classList.add('hidden');
+  }
+
+  // Close modal
+  function closeModal() {
+    analysisModal.classList.remove('visible');
+    // Wait for animation to finish before hiding
+    setTimeout(() => {
+      analysisModal.classList.add('hidden');
+      modalBackdrop.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  // Close on × button
+  modalClose.addEventListener('click', closeModal);
+
+  // Close when clicking the dark backdrop
+  modalBackdrop.addEventListener('click', closeModal);
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+
+  // ============================================================
+  // PRODUCT CLICK: Open modal and fetch analysis
   // ============================================================
   window.handleProductClick = async function(productId) {
+    // Open the modal immediately (shows spinner)
+    openModal();
+
     try {
-      // Scroll to analysis section
-      document.getElementById('analysis').scrollIntoView({ behavior: 'smooth' });
+      // Fetch analysis and prediction from Flask in parallel
+      const [analysisRes, predRes] = await Promise.all([
+        fetch(`/analyze/${productId}`),
+        fetch(`/predict/${productId}`)
+      ]);
 
-      // Show loading state
-      document.getElementById('analysis-placeholder').classList.add('hidden');
-      document.getElementById('analysis-panel').classList.add('hidden');
+      if (!analysisRes.ok) throw new Error('Analysis fetch failed');
+      if (!predRes.ok)     throw new Error('Prediction fetch failed');
 
-      // Fetch full analysis from Flask
-      const response = await fetch(`/analyze/${productId}`);
-      if (!response.ok) throw new Error('Analysis failed');
+      const data    = await analysisRes.json();
+      const predData = await predRes.json();
 
-      const data = await response.json();
-
-      // Also fetch price prediction
-      const predResponse = await fetch(`/predict/${productId}`);
-      const predData = await predResponse.json();
-
-      // Display the analysis
-      displayAnalysis(data, predData);
+      // Fill modal with data
+      displayAnalysisInModal(data, predData);
 
     } catch (error) {
       console.error('Error fetching analysis:', error);
+      // Show a simple error message inside the modal
+      modalLoading.innerHTML = '<p style="color:var(--danger); padding:40px; text-align:center;">Failed to load analysis. Make sure Flask is running.</p>';
     }
   };
 
 
   // ============================================================
-  // DISPLAY: Show analysis panel with product data
+  // DISPLAY: Fill the modal with product analysis data
   // ============================================================
-  function displayAnalysis(data, predData) {
-    const panel = document.getElementById('analysis-panel');
-    const placeholder = document.getElementById('analysis-placeholder');
+  function displayAnalysisInModal(data, predData) {
+    // ── Product header ──
+    // Find the local product to get image_location
+    const localProduct = allProducts.find(p => parseInt(p.id) === parseInt(data.product_id));
+    document.getElementById('modal-img').src = localProduct?.image_location || localProduct?.image_url || '';
+    document.getElementById('modal-name').textContent    = data.product_name;
+    document.getElementById('modal-brand').textContent   = data.brand + ' · ' + data.category;
 
-    // Fill in product header
-    document.getElementById('analysis-img').src = 
-      allProducts.find(p => parseInt(p.id) === parseInt(data.product_id))?.image_url || '';
-    document.getElementById('analysis-name').textContent = data.product_name;
-    document.getElementById('analysis-brand').textContent = data.brand + ' · ' + data.category;
-
-    // Price badge
-    const badgeEl = document.getElementById('analysis-badge');
+    // Price badge styling
+    const badgeEl   = document.getElementById('modal-badge');
     const badgeText = data.price_analysis.price_badge;
     badgeEl.textContent = badgeText;
-    badgeEl.className = 'analysis-badge';
     if (badgeText.includes('Great Deal')) {
-      badgeEl.style.cssText = 'background:rgba(52,199,89,0.15); color:#28a745; border:1px solid rgba(52,199,89,0.3); border-radius:99px; padding:4px 12px; font-size:12px; font-weight:700;';
+      badgeEl.style.cssText = 'background:rgba(52,199,89,0.15);color:#28a745;border:1px solid rgba(52,199,89,0.3);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;';
     } else if (badgeText.includes('Overpriced')) {
-      badgeEl.style.cssText = 'background:rgba(255,59,48,0.12); color:#dc3545; border:1px solid rgba(255,59,48,0.25); border-radius:99px; padding:4px 12px; font-size:12px; font-weight:700;';
+      badgeEl.style.cssText = 'background:rgba(255,59,48,0.12);color:#dc3545;border:1px solid rgba(255,59,48,0.25);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;';
     } else {
-      badgeEl.style.cssText = 'background:rgba(255,159,10,0.15); color:#d4820a; border:1px solid rgba(255,159,10,0.3); border-radius:99px; padding:4px 12px; font-size:12px; font-weight:700;';
+      badgeEl.style.cssText = 'background:rgba(255,159,10,0.15);color:#d4820a;border:1px solid rgba(255,159,10,0.3);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;';
     }
 
-    // Metrics
-    document.getElementById('m-price').textContent = formatPrice(data.current_price);
+    // ── Metric cards ──
+    document.getElementById('m-price').textContent  = formatPrice(data.current_price);
     document.getElementById('m-market').textContent = formatPrice(data.market_average_price);
 
-    const diff = data.price_analysis.percentage_diff;
-    const diffEl = document.getElementById('m-diff');
-    diffEl.textContent = (diff > 0 ? '+' : '') + diff + '%';
-    diffEl.style.color = diff > 5 ? 'var(--danger)' : diff < -5 ? 'var(--good)' : 'var(--warn)';
+    const diff    = data.price_analysis.percentage_diff;
+    const diffEl  = document.getElementById('m-diff');
+    diffEl.textContent  = (diff > 0 ? '+' : '') + diff + '%';
+    diffEl.style.color  = diff > 5 ? 'var(--danger)' : diff < -5 ? 'var(--good)' : 'var(--warn)';
 
-    document.getElementById('m-value').textContent = 
-      allProducts.find(p => parseInt(p.id) === parseInt(data.product_id))?.value_score || '—';
+    document.getElementById('m-value').textContent = localProduct?.value_score ?? '—';
     document.getElementById('m-rating').textContent = data.rating + ' / 5';
-    document.getElementById('m-rec').textContent = data.price_analysis.status;
+    document.getElementById('m-rec').textContent    = data.price_analysis.status;
 
-    // Score bars
+    // ── Score bars ──
     setScoreBar('performance', data.performance_score);
-    setScoreBar('battery', data.battery_score);
-    setScoreBar('features', data.features_score);
+    setScoreBar('battery',     data.battery_score);
+    setScoreBar('features',    data.features_score);
 
-    // Advice
-    document.getElementById('analysis-advice').textContent = data.price_analysis.recommendation;
+    // ── Advice text ──
+    document.getElementById('modal-advice').textContent = data.price_analysis.recommendation;
 
-    // Price prediction
+    // ── Price prediction ──
     displayPrediction(predData, data.current_price);
 
-    // Show panel
-    placeholder.classList.add('hidden');
-    panel.classList.remove('hidden');
+    // ── Swap spinner → content ──
+    modalLoading.classList.add('hidden');
+    modalContent.classList.remove('hidden');
+
+    // Reset scroll position to top
+    document.querySelector('.modal-body').scrollTop = 0;
   }
 
   function setScoreBar(name, value) {

@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PricePilot AI — Smart Product Intelligence</title>
+  <title>SmartKart  — Smart Product Intelligence</title>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
 
   <!-- Google Fonts: Outfit (display) + DM Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,8 +24,8 @@
   ==================================================== -->
   <div id="loading-screen">
     <div class="loader-content">
-      <div class="loader-logo">P</div>
-      <div class="loader-text">PricePilot AI</div>
+      <div class="loader-logo">SK</div>
+      <div class="loader-text">SmartKart</div>
       <div class="loader-bar"><div class="loader-fill"></div></div>
     </div>
   </div>
@@ -36,15 +38,14 @@
     <div class="nav-inner">
       <!-- Logo -->
       <a href="#" class="nav-logo">
-        <span class="logo-mark">P</span>
-        <span class="logo-text">PricePilot <em>AI</em></span>
+        <span class="logo-mark">SK</span>
+        <span class="logo-text">SmartKart <em>AI</em></span>
       </a>
 
       <!-- Desktop nav links -->
       <ul class="nav-links">
         <li><a href="#products">Products</a></li>
         <li><a href="#recommendations">Recommend</a></li>
-        <li><a href="#analysis">Analysis</a></li>
         <li><a href="#compare">Compare</a></li>
       </ul>
 
@@ -100,7 +101,7 @@
         <button class="pill active" data-category="">All</button>
         <button class="pill" data-category="Phone">Phones</button>
         <button class="pill" data-category="Laptop">Laptops</button>
-        <button class="pill" data-category="Headphones">Headphones</button>
+        <button class="pill" data-category="Earbuds">Earbuds</button>
         <button class="pill" data-category="Smartwatch">Smartwatches</button>
       </div>
     </div>
@@ -108,11 +109,11 @@
     <!-- Animated stat counters -->
     <div class="hero-stats">
       <div class="stat-item">
-        <div class="stat-number" data-target="14">0</div>
+        <div class="stat-number" data-target="30">0</div>
         <div class="stat-label">Products Tracked</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number" data-target="6">0</div>
+        <div class="stat-number" data-target="8">0</div>
         <div class="stat-label">Top Brands</div>
       </div>
       <div class="stat-item">
@@ -187,99 +188,110 @@
 
 
   <!-- ====================================================
-       ANALYSIS SECTION
-       Shown when user clicks "Analyze" on a product
+       ANALYSIS MODAL POPUP
+       Opens as a centered overlay when any product is clicked.
+       Closed by clicking X, clicking the dark backdrop, or
+       pressing the Escape key.
   ==================================================== -->
-  <section id="analysis">
-    <div class="section-header">
-      <h2 class="section-title">Price Analysis</h2>
-      <p class="section-sub">Click any product card to see detailed AI analysis</p>
+
+  <!-- Dark backdrop behind the modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden"></div>
+
+  <!-- The modal box itself -->
+  <div id="analysis-modal" class="analysis-modal hidden" role="dialog" aria-modal="true">
+
+    <!-- Loading spinner shown while API call is in progress -->
+    <div id="modal-loading" class="modal-loading">
+      <div class="modal-spinner"></div>
+      <p>Analysing product…</p>
     </div>
 
-    <!-- Analysis panel (hidden until product is selected) -->
-    <div id="analysis-panel" class="analysis-panel hidden">
-      <!-- Product header -->
-      <div class="analysis-product-header">
-        <img id="analysis-img" src="" alt="Product" />
-        <div class="analysis-product-info">
-          <h3 id="analysis-name"></h3>
-          <span id="analysis-brand" class="analysis-brand"></span>
-          <div id="analysis-badge" class="analysis-badge"></div>
-        </div>
-      </div>
+    <!-- Actual content — hidden until data is ready -->
+    <div id="modal-content" class="modal-content hidden">
 
-      <!-- Metrics grid -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-label">Current Price</div>
-          <div class="metric-value" id="m-price"></div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Market Average</div>
-          <div class="metric-value" id="m-market"></div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Price Difference</div>
-          <div class="metric-value" id="m-diff"></div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Value Score</div>
-          <div class="metric-value" id="m-value"></div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Rating</div>
-          <div class="metric-value" id="m-rating"></div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label">Recommendation</div>
-          <div class="metric-value" id="m-rec"></div>
-        </div>
-      </div>
-
-      <!-- Score bars -->
-      <div class="score-bars">
-        <div class="score-row">
-          <span class="score-name">Performance</span>
-          <div class="score-bar-track">
-            <div class="score-bar-fill" id="bar-performance"></div>
+      <!-- ── Modal header bar ── -->
+      <div class="modal-header">
+        <div class="modal-product-header">
+          <img id="modal-img" src="" alt="Product" />
+          <div class="modal-product-info">
+            <div id="modal-badge" class="modal-price-badge"></div>
+            <h2 id="modal-name"></h2>
+            <span id="modal-brand" class="modal-brand-label"></span>
           </div>
-          <span class="score-num" id="num-performance"></span>
         </div>
-        <div class="score-row">
-          <span class="score-name">Battery</span>
-          <div class="score-bar-track">
-            <div class="score-bar-fill" id="bar-battery"></div>
-          </div>
-          <span class="score-num" id="num-battery"></span>
-        </div>
-        <div class="score-row">
-          <span class="score-name">Features</span>
-          <div class="score-bar-track">
-            <div class="score-bar-fill" id="bar-features"></div>
-          </div>
-          <span class="score-num" id="num-features"></span>
-        </div>
+        <!-- Close button -->
+        <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
       </div>
 
-      <!-- Recommendation advice -->
-      <div id="analysis-advice" class="analysis-advice"></div>
+      <!-- ── Scrollable body ── -->
+      <div class="modal-body">
 
-      <!-- Price prediction -->
-      <div class="prediction-section">
-        <h4 class="prediction-title">📈 3-Month Price Forecast</h4>
-        <div id="prediction-chart" class="prediction-chart">
-          <!-- Bars generated by JS -->
+        <!-- 6 metric cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-label">Current Price</div>
+            <div class="metric-value" id="m-price"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Market Average</div>
+            <div class="metric-value" id="m-market"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Price Difference</div>
+            <div class="metric-value" id="m-diff"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Value Score</div>
+            <div class="metric-value" id="m-value"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Rating</div>
+            <div class="metric-value" id="m-rating"></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Price Status</div>
+            <div class="metric-value" id="m-rec"></div>
+          </div>
         </div>
-        <div id="prediction-advice" class="prediction-advice"></div>
-      </div>
-    </div>
 
-    <!-- Placeholder when nothing is selected -->
-    <div id="analysis-placeholder" class="analysis-placeholder">
-      <div class="placeholder-icon">⊹</div>
-      <p>Select a product to see AI-powered price analysis</p>
-    </div>
-  </section>
+        <!-- Score bars -->
+        <div class="score-bars">
+          <div class="score-row">
+            <span class="score-name">Performance</span>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="bar-performance"></div>
+            </div>
+            <span class="score-num" id="num-performance"></span>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Battery</span>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="bar-battery"></div>
+            </div>
+            <span class="score-num" id="num-battery"></span>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Features</span>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" id="bar-features"></div>
+            </div>
+            <span class="score-num" id="num-features"></span>
+          </div>
+        </div>
+
+        <!-- AI recommendation advice box -->
+        <div id="modal-advice" class="analysis-advice"></div>
+
+        <!-- Price prediction chart -->
+        <div class="prediction-section">
+          <h4 class="prediction-title">📈 3-Month Price Forecast</h4>
+          <div id="prediction-chart" class="prediction-chart"></div>
+          <div id="prediction-advice" class="prediction-advice"></div>
+        </div>
+
+      </div><!-- end modal-body -->
+    </div><!-- end modal-content -->
+  </div><!-- end analysis-modal -->
 
 
   <!-- ====================================================
@@ -318,18 +330,17 @@
   <footer id="footer">
     <div class="footer-inner">
       <div class="footer-logo">
-        <span class="logo-mark small">P</span>
-        PricePilot <em>AI</em>
+        <span class="logo-mark small">SK</span>
+        SmartKart <em>AI</em>
       </div>
       <p class="footer-tagline">Intelligent pricing for smarter shopping.</p>
       <div class="footer-links">
         <a href="#hero">Home</a>
         <a href="#products">Products</a>
         <a href="#recommendations">Recommend</a>
-        <a href="#analysis">Analysis</a>
         <a href="#compare">Compare</a>
       </div>
-      <p class="footer-copy">© 2025 PricePilot AI · Built with Flask + Vanilla JS</p>
+      <p class="footer-copy">© 2025 SmartKart AI · Built with Flask + Vanilla JS</p>
     </div>
   </footer>
 

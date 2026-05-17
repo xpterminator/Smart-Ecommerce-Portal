@@ -1230,7 +1230,199 @@ section {
 .price-neutral { color: var(--warn); }
 
 
-/* ─── MEDIA QUERIES ─────────────────────────────────────── */
+
+/* ─── ANALYSIS MODAL ────────────────────────────────────── */
+
+/* Dark backdrop that covers the whole page */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 200;
+  transition: opacity 0.3s var(--ease);
+}
+
+.modal-backdrop.hidden {
+  display: none !important;
+}
+
+/* The modal box */
+.analysis-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  width: min(860px, 94vw);
+  height: min(88vh, 780px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.22), 0 8px 24px rgba(0,0,0,0.12);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Entry animation */
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--spring);
+}
+
+/* When modal is visible */
+.analysis-modal.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.analysis-modal.hidden {
+  display: none !important;
+}
+
+/* ── Modal loading spinner ── */
+.modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 40px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.modal-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--text-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Modal header (sticky at top) ── */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0; /* never shrinks — always visible */
+  background: var(--bg-card);
+}
+
+.modal-product-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#modal-img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-price-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+#modal-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.modal-brand-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Close (×) button */
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--border);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--spring);
+}
+
+.modal-close:hover {
+  background: var(--border-strong);
+  color: var(--text-primary);
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* ── Modal scrollable body ── */
+/* modal-content fills all space below the header */
+#modal-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; /* critical — without this flex child won't shrink */
+  overflow: hidden;
+}
+
+/* modal-body is the ONLY scrolling element */
+.modal-body {
+  flex: 1;           /* take all remaining height inside modal-content */
+  min-height: 0;     /* critical — allows flex child to shrink and scroll */
+  overflow-y: auto;  /* THIS is where scrolling happens */
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* custom scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.modal-body::-webkit-scrollbar { width: 5px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+/* ── Reuse existing metric / score / advice / prediction styles ── */
+/* (metrics-grid, metric-card, score-bars, analysis-advice,
+    prediction-section, prediction-chart, etc. are already in the
+    stylesheet above — they work inside the modal with no changes) */
+
+
 @media (max-width: 900px) {
   .nav-links { display: none; }
 
@@ -1265,6 +1457,39 @@ section {
 
   .metrics-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Modal adjustments on small screens — slides up as a bottom sheet */
+  .analysis-modal {
+    width: 100vw;
+    height: 92vh;          /* firm height so body can scroll */
+    max-height: 92vh;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    transform: translateY(20px);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .analysis-modal.visible {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    padding: 18px 20px;
+  }
+
+  #modal-name {
+    font-size: 16px;
+  }
+
+  #modal-img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .modal-body {
+    padding: 20px;
   }
 
   .analysis-product-header {
